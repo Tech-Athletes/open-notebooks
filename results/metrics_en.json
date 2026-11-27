@@ -1,0 +1,220 @@
+{
+ "gpu": "Tesla T4",
+ "quick": false,
+ "n_train": 400,
+ "n_test": 200,
+ "epochs": 3,
+ "seed": 0,
+ "teacher": "Qwen/Qwen2.5-7B-Instruct",
+ "student": "Qwen/Qwen2.5-0.5B-Instruct",
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1",
+  "peft": "0.21.2",
+  "bitsandbytes": "0.50.2"
+ },
+ "stage_sec": {
+  "setup": 34,
+  "data": 0.0,
+  "teacher_load": 226,
+  "teacher_orig": 451,
+  "teacher_fixed": 632,
+  "teacher_total": 1310,
+  "student_prep": 14,
+  "train_student_orig": 117,
+  "train_student_fixed": 116,
+  "train_student_gold": 115,
+  "student_total": 562,
+  "total": 1923
+ },
+ "teacher_label_quality_train": {
+  "orig": {
+   "n": 400,
+   "all_fields": 0.595,
+   "ci95": [
+    0.5462097118377427,
+    0.6419828864483179
+   ],
+   "json_valid": 1.0,
+   "type": 1.0,
+   "company": 0.9275,
+   "date": 0.655,
+   "time": 0.9375,
+   "people": 0.985,
+   "amount_yen": 1.0,
+   "yearless_jan_mar_all_fields": 0.028846153846153848
+  },
+  "fixed": {
+   "n": 400,
+   "all_fields": 0.785,
+   "ci95": [
+    0.7421286435160355,
+    0.8224491513421466
+   ],
+   "json_valid": 1.0,
+   "type": 1.0,
+   "company": 0.9075,
+   "date": 0.895,
+   "time": 0.97,
+   "people": 0.995,
+   "amount_yen": 1.0,
+   "yearless_jan_mar_all_fields": 0.7403846153846154
+  }
+ },
+ "test": {
+  "teacher_orig": {
+   "n": 200,
+   "all_fields": 0.64,
+   "ci95": [
+    0.5714139956562682,
+    0.7033091226866021
+   ],
+   "json_valid": 1.0,
+   "type": 1.0,
+   "company": 0.97,
+   "date": 0.69,
+   "time": 0.92,
+   "people": 0.97,
+   "amount_yen": 1.0,
+   "yearless_jan_mar_all_fields": 0.07407407407407407,
+   "batch_sec": 407.4,
+   "sec_per_mail_batched": 0.679,
+   "latency_s": 3.98,
+   "tok_per_s": 16.3,
+   "peak_mem_gb": 8.43
+  },
+  "teacher_fixed": {
+   "n": 200,
+   "all_fields": 0.855,
+   "ci95": [
+    0.7995121871510563,
+    0.8971071486469359
+   ],
+   "json_valid": 1.0,
+   "type": 1.0,
+   "company": 0.965,
+   "date": 0.925,
+   "time": 0.96,
+   "people": 0.985,
+   "amount_yen": 1.0,
+   "yearless_jan_mar_all_fields": 0.7407407407407407,
+   "batch_sec": 586.7,
+   "sec_per_mail_batched": 0.978,
+   "latency_s": 4.08,
+   "tok_per_s": 16.1,
+   "peak_mem_gb": 8.43
+  },
+  "student_base": {
+   "n": 200,
+   "all_fields": 0.04,
+   "ci95": [
+    0.02040538715065641,
+    0.07693293829419882
+   ],
+   "json_valid": 0.97,
+   "type": 0.87,
+   "company": 0.74,
+   "date": 0.32,
+   "time": 0.36,
+   "people": 0.7,
+   "amount_yen": 0.77,
+   "yearless_jan_mar_all_fields": 0.0,
+   "batch_sec": 24.2,
+   "sec_per_mail_batched": 0.121,
+   "latency_s": 1.58,
+   "tok_per_s": 38.8,
+   "peak_mem_gb": 1.48
+  },
+  "student_orig": {
+   "n": 200,
+   "all_fields": 0.6,
+   "ci95": [
+    0.5308354385001253,
+    0.6653953603162106
+   ],
+   "json_valid": 1.0,
+   "type": 1.0,
+   "company": 0.91,
+   "date": 0.67,
+   "time": 0.925,
+   "people": 1.0,
+   "amount_yen": 1.0,
+   "yearless_jan_mar_all_fields": 0.0,
+   "batch_sec": 18.0,
+   "sec_per_mail_batched": 0.09,
+   "latency_s": 1.54,
+   "tok_per_s": 37.2,
+   "peak_mem_gb": 1.48,
+   "train_sec": 117,
+   "train_examples": 400
+  },
+  "student_fixed": {
+   "n": 200,
+   "all_fields": 0.83,
+   "ci95": [
+    0.7718399896049648,
+    0.8757216464889435
+   ],
+   "json_valid": 1.0,
+   "type": 1.0,
+   "company": 0.94,
+   "date": 0.905,
+   "time": 0.985,
+   "people": 1.0,
+   "amount_yen": 1.0,
+   "yearless_jan_mar_all_fields": 0.7592592592592593,
+   "batch_sec": 19.2,
+   "sec_per_mail_batched": 0.096,
+   "latency_s": 1.6,
+   "tok_per_s": 36.1,
+   "peak_mem_gb": 1.48,
+   "train_sec": 116,
+   "train_examples": 400
+  },
+  "student_gold": {
+   "n": 200,
+   "all_fields": 1.0,
+   "ci95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "json_valid": 1.0,
+   "type": 1.0,
+   "company": 1.0,
+   "date": 1.0,
+   "time": 1.0,
+   "people": 1.0,
+   "amount_yen": 1.0,
+   "yearless_jan_mar_all_fields": 1.0,
+   "batch_sec": 18.0,
+   "sec_per_mail_batched": 0.09,
+   "latency_s": 1.59,
+   "tok_per_s": 36.4,
+   "peak_mem_gb": 1.48,
+   "train_sec": 115,
+   "train_examples": 400
+  }
+ },
+ "paired": {
+  "teacher_fixed vs teacher_orig": {
+   "only_left": 48,
+   "only_right": 5,
+   "p": 7.077378683106872e-10
+  },
+  "student_fixed vs student_orig": {
+   "only_left": 54,
+   "only_right": 8,
+   "p": 1.709326186236787e-09
+  },
+  "student_fixed vs teacher_fixed": {
+   "only_left": 12,
+   "only_right": 17,
+   "p": 0.45825831964612007
+  }
+ },
+ "train_loss_last": {
+  "student_orig": 0.0026270118542015553,
+  "student_fixed": 0.001523470040410757,
+  "student_gold": 6.95050839567557e-05
+ }
+}
