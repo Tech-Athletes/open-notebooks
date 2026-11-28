@@ -1,6 +1,6 @@
 # open-notebooks
 
-LLM experiments you can run end to end on a free Google Colab GPU (T4). Each notebook ships with its outputs, so you can read the results before running anything, then rerun it yourself and compare.
+LLM experiments sized for a single Google Colab T4 GPU (the GPU type the free tier gives you). Our runs used a T4 on a paid Colab plan; we have not checked whether a free-tier session stays connected for a full run, so the quick versions are the safe start there. Each notebook ships with its outputs, so you can read the results before running anything, then rerun it yourself and compare.
 
 [日本語の説明はこちら (README.ja.md)](README.ja.md)
 
