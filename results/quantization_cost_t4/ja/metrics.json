@@ -1,0 +1,453 @@
+{
+ "gpu": "Tesla T4",
+ "date": "2026-11-28",
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1",
+  "bitsandbytes": "0.50.2",
+  "accelerate": "1.15.0"
+ },
+ "gsm8k": {
+  "source": "openai/gsm8k (main, test) @ 740312ad",
+  "n": 64,
+  "max_new_tokens": 512
+ },
+ "arc_challenge": {
+  "source": "allenai/ai2_arc (ARC-Challenge, test) @ 210d026f",
+  "n": 100
+ },
+ "batch": 64,
+ "speed_prompts": 3,
+ "speed_new_tokens": 128,
+ "configs": {
+  "1.5B fp16": {
+   "model": "1.5B",
+   "kind": "fp16",
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "revision": null,
+   "load_s": 6.0,
+   "mem_after_load_gb": 3.09,
+   "peak_during_load_gb": 3.09,
+   "footprint_gb": 3.09,
+   "arc_n": 100,
+   "arc_acc": 0.77,
+   "arc_sec": 3.1,
+   "gsm_n": 64,
+   "gsm_acc": 0.71875,
+   "gsm_sec": 38.6,
+   "sec_per_problem_batched": 0.603,
+   "tok_s_batched": 253.1,
+   "mean_answer_tokens": 152.5,
+   "truncated": 0,
+   "peak_inference_gb": 4.5,
+   "ttft_ms": 33.3,
+   "tok_s_single": 34.52,
+   "decode_tok_s_single": 34.55,
+   "gsm_ci95": [
+    0.598658376004965,
+    0.8140677389451542
+   ],
+   "arc_ci95": [
+    0.6784543514317231,
+    0.841568452531236
+   ]
+  },
+  "1.5B int8": {
+   "model": "1.5B",
+   "kind": "int8",
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "revision": null,
+   "load_s": 5.2,
+   "mem_after_load_gb": 1.78,
+   "peak_during_load_gb": 1.83,
+   "footprint_gb": 1.78,
+   "arc_n": 100,
+   "arc_acc": 0.78,
+   "arc_sec": 3.3,
+   "gsm_n": 64,
+   "gsm_acc": 0.734375,
+   "gsm_sec": 88.2,
+   "sec_per_problem_batched": 1.379,
+   "tok_s_batched": 115.2,
+   "mean_answer_tokens": 158.8,
+   "truncated": 0,
+   "peak_inference_gb": 3.15,
+   "ttft_ms": 160.4,
+   "tok_s_single": 7.52,
+   "decode_tok_s_single": 7.54,
+   "gsm_ci95": [
+    0.615168937427648,
+    0.8270376143046224
+   ],
+   "arc_ci95": [
+    0.6892946528499969,
+    0.849988254963442
+   ]
+  },
+  "1.5B nf4": {
+   "model": "1.5B",
+   "kind": "nf4",
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "revision": null,
+   "load_s": 4.6,
+   "mem_after_load_gb": 1.2,
+   "peak_during_load_gb": 1.23,
+   "footprint_gb": 1.12,
+   "arc_n": 100,
+   "arc_acc": 0.72,
+   "arc_sec": 2.6,
+   "gsm_n": 64,
+   "gsm_acc": 0.671875,
+   "gsm_sec": 46.8,
+   "sec_per_problem_batched": 0.731,
+   "tok_s_batched": 189.2,
+   "mean_answer_tokens": 138.3,
+   "truncated": 0,
+   "peak_inference_gb": 2.64,
+   "ttft_ms": 53.2,
+   "tok_s_single": 22.94,
+   "decode_tok_s_single": 22.97,
+   "gsm_ci95": [
+    0.5499887622745426,
+    0.7742960423291224
+   ],
+   "arc_ci95": [
+    0.6251178763865427,
+    0.7986044083240164
+   ]
+  },
+  "1.5B nf4_dq": {
+   "model": "1.5B",
+   "kind": "nf4_dq",
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "revision": null,
+   "load_s": 4.0,
+   "mem_after_load_gb": 1.14,
+   "peak_during_load_gb": 1.17,
+   "footprint_gb": 1.12,
+   "arc_n": 100,
+   "arc_acc": 0.72,
+   "arc_sec": 2.6,
+   "gsm_n": 64,
+   "gsm_acc": 0.65625,
+   "gsm_sec": 54.4,
+   "sec_per_problem_batched": 0.85,
+   "tok_s_batched": 164.2,
+   "mean_answer_tokens": 139.6,
+   "truncated": 1,
+   "peak_inference_gb": 2.7,
+   "ttft_ms": 58.1,
+   "tok_s_single": 23.98,
+   "decode_tok_s_single": 24.1,
+   "gsm_ci95": [
+    0.5340341181762038,
+    0.7607702496453097
+   ],
+   "arc_ci95": [
+    0.6251178763865427,
+    0.7986044083240164
+   ]
+  },
+  "7B int8": {
+   "model": "7B",
+   "kind": "int8",
+   "repo": "Qwen/Qwen2.5-7B-Instruct",
+   "revision": null,
+   "load_s": 73.4,
+   "mem_after_load_gb": 8.71,
+   "peak_during_load_gb": 8.95,
+   "footprint_gb": 8.71,
+   "arc_n": 100,
+   "arc_acc": 0.89,
+   "arc_sec": 10.6,
+   "gsm_n": 64,
+   "gsm_acc": 0.9375,
+   "gsm_sec": 84.3,
+   "sec_per_problem_batched": 1.317,
+   "tok_s_batched": 130.3,
+   "mean_answer_tokens": 171.5,
+   "truncated": 0,
+   "peak_inference_gb": 11.47,
+   "ttft_ms": 187.8,
+   "tok_s_single": 7.06,
+   "decode_tok_s_single": 7.07,
+   "gsm_ci95": [
+    0.8500230335750312,
+    0.9754291963252071
+   ],
+   "arc_ci95": [
+    0.8136853697209698,
+    0.9374586804477487
+   ]
+  },
+  "7B nf4_dq": {
+   "model": "7B",
+   "kind": "nf4_dq",
+   "repo": "Qwen/Qwen2.5-7B-Instruct",
+   "revision": null,
+   "load_s": 64.3,
+   "mem_after_load_gb": 5.55,
+   "peak_during_load_gb": 5.68,
+   "footprint_gb": 5.44,
+   "arc_n": 100,
+   "arc_acc": 0.88,
+   "arc_sec": 12.2,
+   "gsm_n": 64,
+   "gsm_acc": 0.921875,
+   "gsm_sec": 88.9,
+   "sec_per_problem_batched": 1.39,
+   "tok_s_batched": 126.0,
+   "mean_answer_tokens": 175.1,
+   "truncated": 0,
+   "peak_inference_gb": 7.84,
+   "ttft_ms": 210.5,
+   "tok_s_single": 19.19,
+   "decode_tok_s_single": 19.64,
+   "gsm_ci95": [
+    0.8298024712135222,
+    0.9661693219045645
+   ],
+   "arc_ci95": [
+    0.8018773199709163,
+    0.9300066263473222
+   ]
+  }
+ },
+ "paired": [
+  {
+   "A": "1.5B fp16",
+   "B": "1.5B int8",
+   "task": "GSM8K",
+   "n": 64,
+   "acc_A": 0.71875,
+   "acc_B": 0.734375,
+   "diff": 0.015625,
+   "diff_ci95": [
+    -0.0625,
+    0.09375
+   ],
+   "only_A_right": 3,
+   "only_B_right": 4,
+   "mcnemar_p": 1.0,
+   "same_final_answer": 0.8125,
+   "identical_text": 0.203125
+  },
+  {
+   "A": "1.5B fp16",
+   "B": "1.5B int8",
+   "task": "ARC-Challenge",
+   "n": 100,
+   "acc_A": 0.77,
+   "acc_B": 0.78,
+   "diff": 0.01,
+   "diff_ci95": [
+    -0.04,
+    0.06
+   ],
+   "only_A_right": 3,
+   "only_B_right": 4,
+   "mcnemar_p": 1.0,
+   "same_choice": 0.93
+  },
+  {
+   "A": "1.5B fp16",
+   "B": "1.5B nf4",
+   "task": "GSM8K",
+   "n": 64,
+   "acc_A": 0.71875,
+   "acc_B": 0.671875,
+   "diff": -0.046875,
+   "diff_ci95": [
+    -0.15625,
+    0.078125
+   ],
+   "only_A_right": 9,
+   "only_B_right": 6,
+   "mcnemar_p": 0.60723876953125,
+   "same_final_answer": 0.65625,
+   "identical_text": 0.015625
+  },
+  {
+   "A": "1.5B fp16",
+   "B": "1.5B nf4",
+   "task": "ARC-Challenge",
+   "n": 100,
+   "acc_A": 0.77,
+   "acc_B": 0.72,
+   "diff": -0.05,
+   "diff_ci95": [
+    -0.11,
+    0.01
+   ],
+   "only_A_right": 7,
+   "only_B_right": 2,
+   "mcnemar_p": 0.1796875,
+   "same_choice": 0.9
+  },
+  {
+   "A": "1.5B fp16",
+   "B": "1.5B nf4_dq",
+   "task": "GSM8K",
+   "n": 64,
+   "acc_A": 0.71875,
+   "acc_B": 0.65625,
+   "diff": -0.0625,
+   "diff_ci95": [
+    -0.171875,
+    0.046875
+   ],
+   "only_A_right": 9,
+   "only_B_right": 5,
+   "mcnemar_p": 0.4239501953125,
+   "same_final_answer": 0.6875,
+   "identical_text": 0.015625
+  },
+  {
+   "A": "1.5B fp16",
+   "B": "1.5B nf4_dq",
+   "task": "ARC-Challenge",
+   "n": 100,
+   "acc_A": 0.77,
+   "acc_B": 0.72,
+   "diff": -0.05,
+   "diff_ci95": [
+    -0.11,
+    0.01
+   ],
+   "only_A_right": 7,
+   "only_B_right": 2,
+   "mcnemar_p": 0.1796875,
+   "same_choice": 0.9
+  },
+  {
+   "A": "1.5B nf4",
+   "B": "1.5B nf4_dq",
+   "task": "GSM8K",
+   "n": 64,
+   "acc_A": 0.671875,
+   "acc_B": 0.65625,
+   "diff": -0.015625,
+   "diff_ci95": [
+    -0.046875,
+    0.0
+   ],
+   "only_A_right": 1,
+   "only_B_right": 0,
+   "mcnemar_p": 1.0,
+   "same_final_answer": 0.90625,
+   "identical_text": 0.703125
+  },
+  {
+   "A": "1.5B nf4",
+   "B": "1.5B nf4_dq",
+   "task": "ARC-Challenge",
+   "n": 100,
+   "acc_A": 0.72,
+   "acc_B": 0.72,
+   "diff": 0.0,
+   "diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "only_A_right": 0,
+   "only_B_right": 0,
+   "mcnemar_p": 1.0,
+   "same_choice": 1.0
+  },
+  {
+   "A": "7B int8",
+   "B": "7B nf4_dq",
+   "task": "GSM8K",
+   "n": 64,
+   "acc_A": 0.9375,
+   "acc_B": 0.921875,
+   "diff": -0.015625,
+   "diff_ci95": [
+    -0.078125,
+    0.03125
+   ],
+   "only_A_right": 2,
+   "only_B_right": 1,
+   "mcnemar_p": 1.0,
+   "same_final_answer": 0.953125,
+   "identical_text": 0.03125
+  },
+  {
+   "A": "7B int8",
+   "B": "7B nf4_dq",
+   "task": "ARC-Challenge",
+   "n": 100,
+   "acc_A": 0.89,
+   "acc_B": 0.88,
+   "diff": -0.01,
+   "diff_ci95": [
+    -0.03,
+    0.0
+   ],
+   "only_A_right": 1,
+   "only_B_right": 0,
+   "mcnemar_p": 1.0,
+   "same_choice": 0.99
+  },
+  {
+   "A": "1.5B fp16",
+   "B": "7B nf4_dq",
+   "task": "GSM8K",
+   "n": 64,
+   "acc_A": 0.71875,
+   "acc_B": 0.921875,
+   "diff": 0.203125,
+   "diff_ci95": [
+    0.109375,
+    0.3125
+   ],
+   "only_A_right": 1,
+   "only_B_right": 14,
+   "mcnemar_p": 0.0009765625,
+   "same_final_answer": 0.71875,
+   "identical_text": 0.0
+  },
+  {
+   "A": "1.5B fp16",
+   "B": "7B nf4_dq",
+   "task": "ARC-Challenge",
+   "n": 100,
+   "acc_A": 0.77,
+   "acc_B": 0.88,
+   "diff": 0.11,
+   "diff_ci95": [
+    0.03,
+    0.2
+   ],
+   "only_A_right": 4,
+   "only_B_right": 15,
+   "mcnemar_p": 0.0192108154296875,
+   "same_choice": 0.79
+  }
+ ],
+ "fit_7b_fp16": {
+  "params": 7615616512,
+  "fp16_weights_gb": 15.23,
+  "gpu_total_gb": 15.64,
+  "gpu_free_gb": 15.46,
+  "alloc_gb": 15.24,
+  "load": "loaded in 63s, 15.24 GB allocated, 0.24 GB free",
+  "single": "OK: 128 new tokens, 15.8 tok/s (incl. first-call overhead), peak 15.26 GB",
+  "batched": "failed: OutOfMemoryError: CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 127.81 MiB is free. Including non-PyTorch memory, t"
+ },
+ "stage_sec": {
+  "setup": 38,
+  "data": 12,
+  "download_1.5B": 23,
+  "1.5B_fp16": 65,
+  "1.5B_int8": 167,
+  "1.5B_nf4": 77,
+  "1.5B_nf4_dq": 85,
+  "download_7B": 394,
+  "7B_int8": 244,
+  "7B_nf4_dq": 193,
+  "7b_fp16_check": 73
+ },
+ "total_sec": 1377
+}
