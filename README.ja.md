@@ -1,6 +1,6 @@
 # open-notebooks（日本語の説明）
 
-Google Colab の T4（無料プランでも割り当てられる GPU）1枚で動く大きさにした、LLM の実験ノートブック集です。私たちの実行は有料プランの T4 で行いました。無料プランで最後まで切断されずに回るかは確かめていないので、無料プランではクイック版から試すのが安全です。各ノートブックには実行結果が残っているので、動かす前に結果を読み、自分で動かして見比べられます。メインの説明は英語の README です。
+Google Colab の T4（無料プランでも割り当てられる GPU）1枚で動く大きさにした、LLM と機械学習の実験ノートブック集です。私たちの実行は有料プランの T4 で行いました。無料プランで最後まで切断されずに回るかは確かめていないので、無料プランではクイック版から試すのが安全です。各ノートブックには実行結果が残っているので、動かす前に結果を読み、自分で動かして見比べられます。メインの説明は英語の README です。
 [English README](README.md)
 
 ## ノートブック
@@ -11,6 +11,8 @@ Google Colab の T4（無料プランでも割り当てられる GPU）1枚で�
 | [distill_7b_to_05b_colab.ipynb](distill_7b_to_05b_colab.ipynb) | 同じ内容で、説明が英語（メールは日本語） | 同上 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Tech-Athletes/open-notebooks/blob/main/distill_7b_to_05b_colab.ipynb) |
 | [rag_retrieval_reranker_ja.ipynb](rag_retrieval_reranker_ja.ipynb) | リランカーは RAG の検索を良くするか。BM25・埋め込み・ハイブリッド・クロスエンコーダの並べ替えを、BEIR の SciFact と SciDocs で比べる（説明が日本語） | 約25分 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Tech-Athletes/open-notebooks/blob/main/rag_retrieval_reranker_ja.ipynb) |
 | [rag_retrieval_reranker.ipynb](rag_retrieval_reranker.ipynb) | 同じ内容で、説明が英語 | 約24分 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Tech-Athletes/open-notebooks/blob/main/rag_retrieval_reranker.ipynb) |
+| [active_learning_mc_dropout_ja.ipynb](active_learning_mc_dropout_ja.ipynb) | 次にラベルを付ける画像をどう選ぶか。CIFAR-10 でランダム・エントロピー・BALD（MC Dropout）・最小マージンを比べ、選んだ画像を t-SNE/UMAP で見る（説明が日本語） | L4 で約17分（T4 は約27分の見積もり） | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Tech-Athletes/open-notebooks/blob/main/active_learning_mc_dropout_ja.ipynb) |
+| [active_learning_mc_dropout.ipynb](active_learning_mc_dropout.ipynb) | 同じ内容で、説明が英語 | 同上 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Tech-Athletes/open-notebooks/blob/main/active_learning_mc_dropout.ipynb) |
 
 ### distill_7b_to_05b_colab — 7B から 0.5B への蒸留
 
@@ -83,6 +85,47 @@ T4 1枚に収まる大きさです（無料プランで割り当てられる GPU
 **限界**: 英語・科学分野のテストデータ2つだけです（SciFact は 300問で区間が広い）。埋め込みモデル1つ、リランカー2つで、どれも既定の設定のまま調整していません。SciDocs の「関連」は「引用した」という意味で、正解の付いていない文書は BEIR と同じく「関連なし」に数えます。測ったのは検索だけで、最終的な答えの質は測っていません。時間は1回の実行の値で、transformers の fp16（ONNX や TensorRT なし）、BM25 は Python だけの実装です。リランカーが役に立たないと示したわけではありません。データとリランカーによって結果が変わるので、自分のデータで正解付きの質問を作って測ってください。
 
 **ライセンス**（2026-11-28 に確認）: `BAAI/bge-small-en-v1.5` は MIT（https://huggingface.co/BAAI/bge-small-en-v1.5）。`BAAI/bge-reranker-base` は MIT（https://huggingface.co/BAAI/bge-reranker-base）。`cross-encoder/ms-marco-MiniLM-L-6-v2` は Apache-2.0（https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2。学習に使われた MS MARCO には非商用の研究目的という独自の条件あり）。SciFact は主張が CC BY 4.0、要旨が ODC-By 1.0（https://github.com/allenai/scifact の `LICENSE.md`）。SciDocs は CC BY 4.0（https://github.com/allenai/scidocs の `LICENSE`）。使った BEIR のコピーは https://huggingface.co/datasets/BeIR/scifact と https://huggingface.co/datasets/BeIR/scidocs （カードの表示は CC BY-SA 4.0。BEIR は元のデータのライセンスに従うよう求めている）。`rank_bm25` は Apache-2.0（https://pypi.org/project/rank-bm25/）。
+
+---
+
+## 次にどの画像にラベルを付けるか: CIFAR-10 で MC Dropout の能動学習を測る
+
+[`active_learning_mc_dropout_ja.ipynb`](active_learning_mc_dropout_ja.ipynb)（[英語版](active_learning_mc_dropout.ipynb)） · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Tech-Athletes/open-notebooks/blob/main/active_learning_mc_dropout_ja.ipynb)
+
+ラベルを付けられる枚数が決まっているとき、次にラベルを付ける画像をモデルに選ばせると得をするのかを測ります。CIFAR-10 の学習用画像から 20,000枚のプールを作り、無作為の 1,000枚から始めて、1回 1,000枚ずつ 6,000枚まで足します。選び方は4つ: ランダム、予測エントロピーと BALD（どちらも MC Dropout、10回の推論）、最小マージン。毎回、小さな CNN をまっさらな状態から学習し、CIFAR-10 のテスト用 10,000枚で精度を測ります。乱数の種は3つで、各戦略は同じ種のランダムと比べます。各戦略が何を選んだか（クラスの偏り、戦略どうしの重なり、モデルの特徴の t-SNE・UMAP の図での位置、画像の例）も見ます。
+
+1. Hugging Face 上の `uoft-cs/cifar10` から CIFAR-10 を読む（乱数の種は固定、GPU の計算は決定的）
+2. 種ごとに、無作為の 1,000枚で最初のモデルを学習する（全戦略で共通）
+3. 戦略ごとに、1回 1,000枚を選び（点数の上位 k 枚、多様性の項なし）、まっさらな状態から学習し直し（800回の更新）、テストする。これを5回
+4. 最後の 6,000枚を 2,000回の更新で学習し直し、差が学習の短さから来ているかを確かめる
+5. 学習曲線、種ごとのランダムとの差、クラスの偏り、t-SNE・UMAP の図、選んだ画像を描く
+
+### 結果（2026-11-28、Colab の NVIDIA L4、種3つ）
+
+テスト精度（%）、種3つの平均 ± 標準偏差。
+
+| ラベル数 | ランダム | エントロピー | BALD | 最小マージン |
+|---|---|---|---|---|
+| 1,000 | 60.89 ± 1.39 | 60.89 ± 1.39 | 60.89 ± 1.39 | 60.89 ± 1.39 |
+| 2,000 | 66.10 ± 0.35 | 62.87 ± 1.12 | 66.66 ± 1.08 | 64.52 ± 1.54 |
+| 4,000 | 67.57 ± 1.00 | 56.79 ± 0.84 | 65.55 ± 1.61 | 57.30 ± 1.77 |
+| 6,000 | 67.97 ± 0.18 | 58.51 ± 0.75 | 67.06 ± 0.34 | 61.33 ± 1.79 |
+| 6,000、2,000回で学習し直し | 79.72 ± 0.24 | 80.94 ± 0.76 | 79.67 ± 0.39 | 80.86 ± 0.71 |
+
+- ループの中の 800回の学習では、不確かさで選ぶ戦略はどれもランダムに勝てませんでした。BALD はランダムとの差が約2ポイント以内。エントロピーと最小マージンは 3,000枚から先、平均でランダムより 6.5〜11.0ポイント低く、すべての種で下回り、ラベルを足しているのに精度が下がりました。
+- 同じ最後の画像の組を 2,000回で学習し直すと、順位が入れ替わりました。エントロピーは +1.22、最小マージンは +1.15ポイントで、3つの種すべてでランダムより上。BALD はランダムと同じ（-0.05）。不確かな画像は覚えるのが難しい、と読むのが自然です。短い学習で測った学習曲線は、不確かさサンプリングを実際よりずっと悪く見せることがあります。
+- 戦略ごとに選ぶ画像が違い（最初の 1,000枚でエントロピーと BALD の重なりは 294枚、ランダムとの重なりはどれも 52〜60枚）、寄るクラスも違います。エントロピーと最小マージンは cat, deer などの動物、BALD は airplane, ship, truck, automobile。エントロピーの選んだ画像は、特徴の図の1〜2か所に固まっています。
+- ノートブック全体で、L4 で 16.5 分でした（日本語版の実行では 17.0 分）。T4 でも動かしたところ、0〜5章が 18.9 分で、そのあと Colab のセッションが切れました。T4 では全体で約 27 分と見積もっています。T4 では数字が少し違いましたが（GPU の種類で計算が変わるため）、傾向は同じでした。たとえば 6,000枚で、ランダム 68.20、エントロピー 57.26、BALD 67.07、最小マージン 58.68。
+
+![学習曲線とランダムとの差](results/active_learning_mc_dropout/ja/learning_curve.png)
+
+![選ばれた画像の t-SNE・UMAP の図での位置](results/active_learning_mc_dropout/ja/embedding_tsne_umap.png)
+
+`results/active_learning_mc_dropout/` には英語版の実行の数字（`metrics.json`）、表（`results_table.md`）、図を、`ja/` には日本語版の実行の結果（同じ数字）を、`t4_partial_run.log` には T4 で途中まで動かしたときの記録を置いています。
+
+**限界**: 小さな条件1つ（CIFAR-10、まっさらな状態から学習する小さな CNN、ラベル 1,000〜6,000枚、1回 1,000枚）。学習の長さで結論が変わり、長い学習での確認は最後の画像の組だけ。種は3つ。上位 k 枚をまとめて取り、多様性の項は無し。ラベルは間違えない作業者を想定した模擬。プールは 50,000枚でなく 20,000枚。保存した実行は、その時に T4 を割り当てられなかったため、有料プランの Colab の NVIDIA L4 で測りました。ノートブック全体の T4 の時間は、有料プランの T4 で途中まで動かした結果からの見積もりです。無料プランで最後まで切断されずに回るかは確かめていません。
+
+**データのライセンス**: CIFAR-10（[`uoft-cs/cifar10`](https://huggingface.co/datasets/uoft-cs/cifar10)）。2026-11-28 に確認: データセットカードのライセンスは「unknown」（「More Information Needed」）。[配布元のページ](https://www.cs.toronto.edu/~kriz/cifar.html) にはライセンスの記載が無く、技術報告 *Learning Multiple Layers of Features from Tiny Images*（A. Krizhevsky, 2009）の引用を求めています。このリポジトリに画像は含めず、実行時にダウンロードします。事前学習済みのモデルは使っていません。
 
 ## ライセンス
 

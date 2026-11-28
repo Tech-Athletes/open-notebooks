@@ -1,0 +1,539 @@
+{
+ "date": "2026-11-28",
+ "gpu": "NVIDIA L4",
+ "data_source": "https://huggingface.co/datasets/uoft-cs/cifar10",
+ "settings": {
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "strategies": [
+   "random",
+   "entropy",
+   "bald",
+   "margin"
+  ],
+  "n_pool": 20000,
+  "init": 1000,
+  "step": 1000,
+  "rounds": 6,
+  "train_steps": 800,
+  "batch": 128,
+  "mc_T": 10,
+  "embed_n": 6000,
+  "long_steps": 2000
+ },
+ "labels": [
+  1000,
+  2000,
+  3000,
+  4000,
+  5000,
+  6000
+ ],
+ "test_accuracy_pct": {
+  "random": {
+   "acc_mean": [
+    60.89,
+    66.1,
+    67.21,
+    67.57,
+    67.52,
+    67.97
+   ],
+   "acc_sd": [
+    1.39,
+    0.35,
+    0.41,
+    1.0,
+    0.97,
+    0.18
+   ],
+   "acc_per_seed": [
+    [
+     62.05,
+     66.17,
+     67.1,
+     66.87,
+     67.19,
+     67.96
+    ],
+    [
+     59.35,
+     66.4,
+     67.67,
+     68.72,
+     68.61,
+     67.8
+    ],
+    [
+     61.27,
+     65.72,
+     66.87,
+     67.12,
+     66.75,
+     68.16
+    ]
+   ],
+   "mean_acc_after_first_round_per_seed": [
+    67.06,
+    67.84,
+    66.92
+   ]
+  },
+  "entropy": {
+   "acc_mean": [
+    60.89,
+    62.87,
+    57.79,
+    56.79,
+    57.58,
+    58.51
+   ],
+   "acc_sd": [
+    1.39,
+    1.12,
+    3.88,
+    0.84,
+    1.69,
+    0.75
+   ],
+   "acc_per_seed": [
+    [
+     62.05,
+     62.61,
+     60.07,
+     57.75,
+     55.92,
+     59.37
+    ],
+    [
+     59.35,
+     64.1,
+     53.31,
+     56.4,
+     59.3,
+     58.16
+    ],
+    [
+     61.27,
+     61.91,
+     59.99,
+     56.21,
+     57.53,
+     58.01
+    ]
+   ],
+   "mean_acc_after_first_round_per_seed": [
+    59.14,
+    58.25,
+    58.73
+   ]
+  },
+  "bald": {
+   "acc_mean": [
+    60.89,
+    66.66,
+    65.45,
+    65.55,
+    66.23,
+    67.06
+   ],
+   "acc_sd": [
+    1.39,
+    1.08,
+    2.22,
+    1.61,
+    0.09,
+    0.34
+   ],
+   "acc_per_seed": [
+    [
+     62.05,
+     67.08,
+     67.96,
+     64.43,
+     66.2,
+     66.75
+    ],
+    [
+     59.35,
+     67.47,
+     63.73,
+     64.83,
+     66.16,
+     66.99
+    ],
+    [
+     61.27,
+     65.43,
+     64.65,
+     67.4,
+     66.34,
+     67.43
+    ]
+   ],
+   "mean_acc_after_first_round_per_seed": [
+    66.48,
+    65.84,
+    66.25
+   ]
+  },
+  "margin": {
+   "acc_mean": [
+    60.89,
+    64.52,
+    60.69,
+    57.3,
+    56.48,
+    61.33
+   ],
+   "acc_sd": [
+    1.39,
+    1.54,
+    0.47,
+    1.77,
+    4.1,
+    1.79
+   ],
+   "acc_per_seed": [
+    [
+     62.05,
+     63.71,
+     60.65,
+     59.14,
+     59.18,
+     59.26
+    ],
+    [
+     59.35,
+     66.3,
+     61.18,
+     57.15,
+     58.49,
+     62.4
+    ],
+    [
+     61.27,
+     63.55,
+     60.24,
+     55.6,
+     51.76,
+     62.32
+    ]
+   ],
+   "mean_acc_after_first_round_per_seed": [
+    60.39,
+    61.1,
+    58.69
+   ]
+  }
+ },
+ "difference_from_random_pts": {
+  "entropy": {
+   "mean": [
+    0.0,
+    -3.22,
+    -9.42,
+    -10.78,
+    -9.93,
+    -9.46
+   ],
+   "min": [
+    0.0,
+    -3.81,
+    -14.36,
+    -12.32,
+    -11.27,
+    -10.15
+   ],
+   "max": [
+    0.0,
+    -2.3,
+    -6.88,
+    -9.12,
+    -9.22,
+    -8.59
+   ],
+   "seeds_above_random": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "bald": {
+   "mean": [
+    0.0,
+    0.56,
+    -1.77,
+    -2.02,
+    -1.28,
+    -0.92
+   ],
+   "min": [
+    0.0,
+    -0.29,
+    -3.94,
+    -3.89,
+    -2.45,
+    -1.21
+   ],
+   "max": [
+    0.0,
+    1.07,
+    0.86,
+    0.28,
+    -0.41,
+    -0.73
+   ],
+   "seeds_above_random": [
+    0,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "margin": {
+   "mean": [
+    0.0,
+    -1.58,
+    -6.52,
+    -10.27,
+    -11.04,
+    -6.65
+   ],
+   "min": [
+    0.0,
+    -2.46,
+    -6.63,
+    -11.57,
+    -14.99,
+    -8.7
+   ],
+   "max": [
+    0.0,
+    -0.1,
+    -6.45,
+    -7.73,
+    -8.01,
+    -5.4
+   ],
+   "seeds_above_random": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "longer_training_final_sets": {
+  "random": {
+   "acc_per_seed": [
+    79.7,
+    79.96,
+    79.49
+   ],
+   "acc_mean": 79.72,
+   "acc_sd": 0.24,
+   "diff_mean": 0.0,
+   "diff_min": 0.0,
+   "diff_max": 0.0,
+   "seeds_above_random": 0
+  },
+  "entropy": {
+   "acc_per_seed": [
+    81.09,
+    80.12,
+    81.61
+   ],
+   "acc_mean": 80.94,
+   "acc_sd": 0.76,
+   "diff_mean": 1.22,
+   "diff_min": 0.16,
+   "diff_max": 2.12,
+   "seeds_above_random": 3
+  },
+  "bald": {
+   "acc_per_seed": [
+    79.99,
+    79.23,
+    79.78
+   ],
+   "acc_mean": 79.67,
+   "acc_sd": 0.39,
+   "diff_mean": -0.05,
+   "diff_min": -0.73,
+   "diff_max": 0.29,
+   "seeds_above_random": 2
+  },
+  "margin": {
+   "acc_per_seed": [
+    81.56,
+    80.14,
+    80.89
+   ],
+   "acc_mean": 80.86,
+   "acc_sd": 0.71,
+   "diff_mean": 1.15,
+   "diff_min": 0.18,
+   "diff_max": 1.86,
+   "seeds_above_random": 3
+  }
+ },
+ "picks": {
+  "random": {
+   "first_round_class_counts_mean": [
+    100.7,
+    106.7,
+    98.7,
+    96.3,
+    102.7,
+    94.3,
+    98.7,
+    97.3,
+    103.7,
+    101.0
+   ],
+   "first_round_balance": 0.9989783366500907,
+   "final_balance": 0.9996699691878801,
+   "share_misclassified_first_round": 0.3813333511352539,
+   "share_misclassified_all_rounds": 0.3376000165939331
+  },
+  "entropy": {
+   "first_round_class_counts_mean": [
+    92.3,
+    45.7,
+    111.7,
+    165.0,
+    144.7,
+    111.0,
+    74.7,
+    115.0,
+    77.7,
+    62.3
+   ],
+   "first_round_balance": 0.9695764335746282,
+   "final_balance": 0.9838544382121827,
+   "share_misclassified_first_round": 0.7583333651224772,
+   "share_misclassified_all_rounds": 0.634600019454956
+  },
+  "bald": {
+   "first_round_class_counts_mean": [
+    126.7,
+    110.0,
+    94.3,
+    100.7,
+    86.3,
+    82.7,
+    64.7,
+    92.3,
+    121.3,
+    121.0
+   ],
+   "first_round_balance": 0.9886107609592892,
+   "final_balance": 0.9890460426807284,
+   "share_misclassified_first_round": 0.643333375453949,
+   "share_misclassified_all_rounds": 0.4166666885217031
+  },
+  "margin": {
+   "first_round_class_counts_mean": [
+    85.7,
+    61.7,
+    125.3,
+    151.0,
+    137.0,
+    120.3,
+    92.3,
+    97.0,
+    66.0,
+    63.7
+   ],
+   "first_round_balance": 0.9777765548030167,
+   "final_balance": 0.9861485230375978,
+   "share_misclassified_first_round": 0.6816666920979818,
+   "share_misclassified_all_rounds": 0.6343333641688029
+  }
+ },
+ "first_round_overlap": {
+  "random-random": 1000.0,
+  "random-entropy": 52.0,
+  "random-bald": 51.666666666666664,
+  "random-margin": 60.0,
+  "entropy-random": 52.0,
+  "entropy-entropy": 1000.0,
+  "entropy-bald": 293.6666666666667,
+  "entropy-margin": 274.3333333333333,
+  "bald-random": 51.666666666666664,
+  "bald-entropy": 293.6666666666667,
+  "bald-bald": 1000.0,
+  "bald-margin": 182.33333333333334,
+  "margin-random": 60.0,
+  "margin-entropy": 274.3333333333333,
+  "margin-bald": 182.33333333333334,
+  "margin-margin": 1000.0
+ },
+ "top_confusions_bald_first_round": [
+  [
+   "dog -> cat",
+   25
+  ],
+  [
+   "ship -> airplane",
+   19
+  ],
+  [
+   "automobile -> truck",
+   17
+  ],
+  [
+   "deer -> horse",
+   17
+  ],
+  [
+   "horse -> deer",
+   16
+  ],
+  [
+   "truck -> automobile",
+   15
+  ],
+  [
+   "bird -> cat",
+   15
+  ],
+  [
+   "airplane -> truck",
+   14
+  ]
+ ],
+ "time_sec": {
+  "train_mean": 7.53,
+  "mc_score_mean": 3.18,
+  "n_train": 63,
+  "n_score": 39,
+  "tsne": 15.2,
+  "umap": 50.3,
+  "stages": {
+   "setup": 9,
+   "data": 16,
+   "active_learning": 640,
+   "longer_training_check": 229,
+   "embedding": 68,
+   "total": 991
+  }
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "datasets": "4.8.5",
+  "scikit-learn": "1.6.1",
+  "umap-learn": "0.5.12"
+ }
+}

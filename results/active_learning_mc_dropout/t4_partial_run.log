@@ -1,0 +1,123 @@
+Tesla T4, 15360 MiB
+Installed kernelspec nbrun in /root/.local/share/jupyter/kernels/nbrun
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[     2s] cell 2 start: # ==== Settings (everything that changes the run is here) ====
+[     2s] cell 2 done
+[     2s] cell 4 start: import os, sys, subprocess, time, json, math, importlib.util, warnings
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795839202.160588    1203 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795839204.903348    1203 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[    39s] cell 4 done
+name, memory.total [MiB], driver_version
+Tesla T4, 15360 MiB, 580.82.07
+GPU: Tesla T4 / 15.6 GB
+python 3.13.16 | torch 2.14.1+cu130 | datasets 4.8.5 | scikit-learn 1.6.1 | umap-learn 0.5.12 | numpy 2.4.6
+
+[    39s] cell 6 start: t0 = time.time()
+[    60s] cell 6 done
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+train (50000, 32, 32, 3) | test (10000, 32, 32, 3) | source: https://huggingface.co/datasets/uoft-cs/cifar10
+classes: ['airplane', 'automobile', 'bird', 'cat', 'deer', 'dog', 'frog', 'horse', 'ship', 'truck']
+train images per class: [5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000]
+test images per class: [1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+<Figure size 1200x160 with 10 Axes>
+[    60s] cell 8 start: MEAN = torch.tensor([0.4914, 0.4822, 0.4465], device=dev).view(1, 3, 1
+[    98s] cell 8 done
+parameters: 2198602
+one training: 11.8s | one MC Dropout scoring of 19000 images x 10 passes: 6.2s
+the loop below runs 63 trainings and 39 scorings: about 16 min
+
+[    98s] cell 10 start: t0 = time.time()
+[  1134s] cell 10 done
+eed 0  bald     labels= 4000  test acc=0.6589
+seed 0  bald     labels= 5000  test acc=0.6517
+seed 0  bald     labels= 6000  test acc=0.6594
+seed 0  margin   labels= 2000  test acc=0.6471
+seed 0  margin   labels= 3000  test acc=0.6141
+seed 0  margin   labels= 4000  test acc=0.5855
+seed 0  margin   labels= 5000  test acc=0.6009
+seed 0  margin   labels= 6000  test acc=0.5582
+-- seed 0 done, 345s so far
+seed 1  (all)    labels= 1000  test acc=0.6006
+seed 1  random   labels= 2000  test acc=0.6595
+seed 1  random   labels= 3000  test acc=0.6772
+seed 1  random   labels= 4000  test acc=0.6785
+seed 1  random   labels= 5000  test acc=0.6842
+seed 1  random   labels= 6000  test acc=0.6881
+seed 1  entropy  labels= 2000  test acc=0.6260
+seed 1  entropy  labels= 3000  test acc=0.5279
+seed 1  entropy  labels= 4000  test acc=0.5698
+seed 1  entropy  labels= 5000  test acc=0.6052
+seed 1  entropy  labels= 6000  test acc=0.5397
+seed 1  bald     labels= 2000  test acc=0.6715
+seed 1  bald     labels= 3000  test acc=0.6646
+seed 1  bald     labels= 4000  test acc=0.6617
+seed 1  bald     labels= 5000  test acc=0.6826
+seed 1  bald     labels= 6000  test acc=0.6746
+seed 1  margin   labels= 2000  test acc=0.6425
+seed 1  margin   labels= 3000  test acc=0.6080
+seed 1  margin   labels= 4000  test acc=0.5920
+seed 1  margin   labels= 5000  test acc=0.5992
+seed 1  margin   labels= 6000  test acc=0.6226
+-- seed 1 done, 691s so far
+seed 2  (all)    labels= 1000  test acc=0.6038
+seed 2  random   labels= 2000  test acc=0.6478
+seed 2  random   labels= 3000  test acc=0.6640
+seed 2  random   labels= 4000  test acc=0.6646
+seed 2  random   labels= 5000  test acc=0.6776
+seed 2  random   labels= 6000  test acc=0.6778
+seed 2  entropy  labels= 2000  test acc=0.6389
+seed 2  entropy  labels= 3000  test acc=0.5845
+seed 2  entropy  labels= 4000  test acc=0.5821
+seed 2  entropy  labels= 5000  test acc=0.5725
+seed 2  entropy  labels= 6000  test acc=0.5877
+seed 2  bald     labels= 2000  test acc=0.6655
+seed 2  bald     labels= 3000  test acc=0.6659
+seed 2  bald     labels= 4000  test acc=0.6658
+seed 2  bald     labels= 5000  test acc=0.6780
+seed 2  bald     labels= 6000  test acc=0.6782
+seed 2  margin   labels= 2000  test acc=0.6597
+seed 2  margin   labels= 3000  test acc=0.6336
+seed 2  margin   labels= 4000  test acc=0.5979
+seed 2  margin   labels= 5000  test acc=0.5663
+seed 2  margin   labels= 6000  test acc=0.5797
+-- seed 2 done, 1037s so far
+trainings: 63 x 12.4s on average | MC Dropout scorings: 39 x 5.0s
+
+[  1134s] cell 12 start: LABELS = [INIT + STEP * r for r in range(ROUNDS)]
+[  1135s] cell 12 done
+<Figure size 1300x460 with 2 Axes>test accuracy (%), mean ± s.d. over seeds
+ labels          random         entropy            bald          margin
+   1000    60.75 ± 0.93    60.75 ± 0.93    60.75 ± 0.93    60.75 ± 0.93
+   2000    65.51 ± 0.63    62.16 ± 1.99    66.51 ± 0.66    64.98 ± 0.89
+   3000    67.02 ± 0.66    56.92 ± 3.62    67.00 ± 0.82    61.86 ± 1.34
+   4000    67.29 ± 0.74    59.29 ± 3.01    66.21 ± 0.35    59.18 ± 0.62
+   5000    67.71 ± 0.74    57.63 ± 2.72    67.08 ± 1.67    58.88 ± 1.95
+   6000    68.20 ± 0.54    57.26 ± 2.85    67.07 ± 1.00    58.68 ± 3.28
+
+difference from random (points): mean [min, max over seeds], seeds above random
+   2000  entropy: -3.35 [-5.80, -0.89] 0/3 | bald: +1.01 [+0.05, +1.77] 3/3 | margin: -0.53 [-1.70, +1.19] 1/3
+   3000  entropy: -10.10 [-14.93, -7.41] 0/3 | bald: -0.02 [-1.26, +1.01] 2/3 | margin: -5.16 [-6.92, -3.04] 0/3
+   4000  entropy: -8.00 [-10.87, -4.88] 0/3 | bald: -1.08 [-1.68, +0.12] 1/3 | margin: -8.11 [-9.02, -6.67] 0/3
+   5000  entropy: -10.08 [-11.83, -7.90] 0/3 | bald: -0.63 [-1.77, +0.04] 1/3 | margin: -8.83 [-11.13, -6.85] 0/3
+   6000  entropy: -10.95 [-14.84, -8.99] 0/3 | bald: -1.13 [-2.08, +0.04] 1/3 | margin: -9.52 [-12.20, -6.55] 0/3
+
+mean accuracy over the rounds after the shared first one, per seed:
+  random   [67.05, 67.75, 66.64] mean 67.15
+  entropy  [59.27, 57.37, 59.31] mean 58.65
+  bald     [66.16, 67.1, 67.07] mean 66.77
+  margin   [60.12, 61.29, 60.74] mean 60.72
+
+[  1135s] cell 14 start: t0 = time.time()
