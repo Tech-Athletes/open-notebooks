@@ -1,0 +1,1135 @@
+{
+ "gpu": "Tesla T4",
+ "date_run": "2026-11-28",
+ "seed": 0,
+ "n_boot": 10000,
+ "k_list": [
+  10,
+  20,
+  50,
+  100
+ ],
+ "fuse_depth": 1000,
+ "rrf_k": 60,
+ "bm25": {
+  "k1": 0.9,
+  "b": 0.4,
+  "index_sec": {
+   "scifact": 1.3,
+   "scidocs": 3.7
+  }
+ },
+ "embedder": {
+  "repo": "BAAI/bge-small-en-v1.5",
+  "params_M": 33.4,
+  "corpus_embed_sec": {
+   "scifact": 17.9,
+   "scidocs": 70.9
+  }
+ },
+ "rerankers": {
+  "MiniLM-L6": {
+   "repo": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+   "params_M": 22.7,
+   "load_sec": 2.1,
+   "weights_GB": 0.055,
+   "bulk_scifact": {
+    "pairs": 30000,
+    "sec": 79.5,
+    "pairs_per_sec": 377,
+    "tokenise_sec": 48.9,
+    "model_sec": 30.7
+   },
+   "bulk_scidocs": {
+    "pairs": 100000,
+    "sec": 194.9,
+    "pairs_per_sec": 513,
+    "tokenise_sec": 125.7,
+    "model_sec": 69.2
+   }
+  },
+  "bge-reranker-base": {
+   "repo": "BAAI/bge-reranker-base",
+   "params_M": 278.0,
+   "load_sec": 4.6,
+   "weights_GB": 0.572,
+   "bulk_scifact": {
+    "pairs": 30000,
+    "sec": 218.4,
+    "pairs_per_sec": 137,
+    "tokenise_sec": 52.2,
+    "model_sec": 166.1
+   },
+   "bulk_scidocs": {
+    "pairs": 100000,
+    "sec": 560.4,
+    "pairs_per_sec": 178,
+    "tokenise_sec": 144.1,
+    "model_sec": 416.2
+   }
+  }
+ },
+ "doc_max_len": 512,
+ "data": {
+  "scifact": {
+   "source": "https://huggingface.co/datasets/BeIR/scifact",
+   "docs": 5183,
+   "queries": 300,
+   "queries_in_test": 300
+  },
+  "scidocs": {
+   "source": "https://huggingface.co/datasets/BeIR/scidocs",
+   "docs": 25657,
+   "queries": 1000,
+   "queries_in_test": 1000
+  }
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1",
+  "rank_bm25": "0.2.2"
+ },
+ "results": [
+  {
+   "dataset": "scifact",
+   "method": "BM25",
+   "nDCG@10": 0.6798577062333897,
+   "nDCG@10 95% CI": [
+    0.6349651643080167,
+    0.7232244173830996
+   ],
+   "Recall@10": 0.8088333333333333,
+   "Recall@100": 0.932,
+   "MRR@10": 0.6442738095238095,
+   "ms/query (median)": 12.5482370001464,
+   "ms/query (p90)": 19.682671500231667
+  },
+  {
+   "dataset": "scifact",
+   "method": "Dense",
+   "nDCG@10": 0.7128097519698023,
+   "nDCG@10 95% CI": [
+    0.6686138949886855,
+    0.7550999541464622
+   ],
+   "Recall@10": 0.8362222222222222,
+   "Recall@100": 0.9416666666666667,
+   "MRR@10": 0.6821931216931217,
+   "ms/query (median)": 8.411393500182385,
+   "ms/query (p90)": 9.001165600056993
+  },
+  {
+   "dataset": "scifact",
+   "method": "Hybrid",
+   "nDCG@10": 0.7233521278098946,
+   "nDCG@10 95% CI": [
+    0.6813465684330986,
+    0.7633758418356328
+   ],
+   "Recall@10": 0.8667777777777776,
+   "Recall@100": 0.9683333333333334,
+   "MRR@10": 0.6843650793650793,
+   "ms/query (median)": 21.98335849993782,
+   "ms/query (p90)": 29.179146900332857
+  },
+  {
+   "dataset": "scifact",
+   "method": "Hybrid > MiniLM-L6 @10",
+   "nDCG@10": 0.7162940729612837,
+   "nDCG@10 95% CI": [
+    0.6735743978650192,
+    0.7568050588862096
+   ],
+   "Recall@10": 0.8667777777777776,
+   "Recall@100": 0.9683333333333334,
+   "MRR@10": 0.6772037037037036,
+   "ms/query (median)": 55.465891999574524,
+   "ms/query (p90)": 67.33269910091622
+  },
+  {
+   "dataset": "scifact",
+   "method": "Hybrid > MiniLM-L6 @20",
+   "nDCG@10": 0.7047275285685932,
+   "nDCG@10 95% CI": [
+    0.6615937918463184,
+    0.7466946307734869
+   ],
+   "Recall@10": 0.8501111111111112,
+   "Recall@100": 0.9683333333333334,
+   "MRR@10": 0.6683888888888889,
+   "ms/query (median)": 98.55034600036561,
+   "ms/query (p90)": 119.3235184994137
+  },
+  {
+   "dataset": "scifact",
+   "method": "Hybrid > MiniLM-L6 @50",
+   "nDCG@10": 0.6950098767294655,
+   "nDCG@10 95% CI": [
+    0.6499259782619928,
+    0.7383207387609034
+   ],
+   "Recall@10": 0.8288888888888889,
+   "Recall@100": 0.9683333333333334,
+   "MRR@10": 0.6622380952380952,
+   "ms/query (median)": 146.58541499966304,
+   "ms/query (p90)": 164.01931960053844
+  },
+  {
+   "dataset": "scifact",
+   "method": "Hybrid > MiniLM-L6 @100",
+   "nDCG@10": 0.6858674757750133,
+   "nDCG@10 95% CI": [
+    0.6396015324409268,
+    0.7304443121871983
+   ],
+   "Recall@10": 0.8022222222222223,
+   "Recall@100": 0.9683333333333334,
+   "MRR@10": 0.6572103174603176,
+   "ms/query (median)": 292.17241900028057,
+   "ms/query (p90)": 404.2615951999778
+  },
+  {
+   "dataset": "scifact",
+   "method": "Hybrid > bge-reranker-base @10",
+   "nDCG@10": 0.7347056412535674,
+   "nDCG@10 95% CI": [
+    0.6930039120857255,
+    0.7741232324372187
+   ],
+   "Recall@10": 0.8667777777777776,
+   "Recall@100": 0.9683333333333334,
+   "MRR@10": 0.7000595238095237,
+   "ms/query (median)": 94.4928119999986,
+   "ms/query (p90)": 102.35050639926158
+  },
+  {
+   "dataset": "scifact",
+   "method": "Hybrid > bge-reranker-base @20",
+   "nDCG@10": 0.7346560254080087,
+   "nDCG@10 95% CI": [
+    0.692734437245007,
+    0.7748217169526534
+   ],
+   "Recall@10": 0.8711111111111113,
+   "Recall@100": 0.9683333333333334,
+   "MRR@10": 0.6983267195767195,
+   "ms/query (median)": 175.33864350025397,
+   "ms/query (p90)": 194.63310349988205
+  },
+  {
+   "dataset": "scifact",
+   "method": "Hybrid > bge-reranker-base @50",
+   "nDCG@10": 0.7217279572689201,
+   "nDCG@10 95% CI": [
+    0.6784868287746836,
+    0.7636914945391593
+   ],
+   "Recall@10": 0.8537777777777777,
+   "Recall@100": 0.9683333333333334,
+   "MRR@10": 0.6873161375661376,
+   "ms/query (median)": 407.9011049998371,
+   "ms/query (p90)": 447.2357705995364
+  },
+  {
+   "dataset": "scifact",
+   "method": "Hybrid > bge-reranker-base @100",
+   "nDCG@10": 0.7143224188108519,
+   "nDCG@10 95% CI": [
+    0.6701205731465973,
+    0.756454217609602
+   ],
+   "Recall@10": 0.8437777777777777,
+   "Recall@100": 0.9683333333333334,
+   "MRR@10": 0.6806256613756614,
+   "ms/query (median)": 818.2601159994647,
+   "ms/query (p90)": 943.1752205997782
+  },
+  {
+   "dataset": "scidocs",
+   "method": "BM25",
+   "nDCG@10": 0.1481608325248365,
+   "nDCG@10 95% CI": [
+    0.13581529562348846,
+    0.16079701637803445
+   ],
+   "Recall@10": 0.15553333333333336,
+   "Recall@100": 0.3488166666666667,
+   "MRR@10": 0.25972539682539686,
+   "ms/query (median)": 52.37667850019534,
+   "ms/query (p90)": 89.03401150000718
+  },
+  {
+   "dataset": "scidocs",
+   "method": "Dense",
+   "nDCG@10": 0.20549051357454523,
+   "nDCG@10 95% CI": [
+    0.19115714782209192,
+    0.21983738373682596
+   ],
+   "Recall@10": 0.2167666666666667,
+   "Recall@100": 0.45885000000000004,
+   "MRR@10": 0.3481698412698413,
+   "ms/query (median)": 8.459582999876147,
+   "ms/query (p90)": 8.935468699837656
+  },
+  {
+   "dataset": "scidocs",
+   "method": "Hybrid",
+   "nDCG@10": 0.19211530852847084,
+   "nDCG@10 95% CI": [
+    0.17855944837177462,
+    0.20582684770442397
+   ],
+   "Recall@10": 0.20141666666666666,
+   "Recall@100": 0.45030000000000003,
+   "MRR@10": 0.33187817460317454,
+   "ms/query (median)": 61.65900200062424,
+   "ms/query (p90)": 98.08179080091577
+  },
+  {
+   "dataset": "scidocs",
+   "method": "Hybrid > MiniLM-L6 @10",
+   "nDCG@10": 0.18637673875067903,
+   "nDCG@10 95% CI": [
+    0.17295420922006408,
+    0.19985111353083213
+   ],
+   "Recall@10": 0.20141666666666666,
+   "Recall@100": 0.45030000000000003,
+   "MRR@10": 0.31782936507936504,
+   "ms/query (median)": 93.61032149990933,
+   "ms/query (p90)": 134.714527698452
+  },
+  {
+   "dataset": "scidocs",
+   "method": "Hybrid > MiniLM-L6 @20",
+   "nDCG@10": 0.17860544817828114,
+   "nDCG@10 95% CI": [
+    0.1653569686365028,
+    0.19197245714513417
+   ],
+   "Recall@10": 0.1919666666666667,
+   "Recall@100": 0.45030000000000003,
+   "MRR@10": 0.3048952380952381,
+   "ms/query (median)": 132.71770449932774,
+   "ms/query (p90)": 165.18431759950548
+  },
+  {
+   "dataset": "scidocs",
+   "method": "Hybrid > MiniLM-L6 @50",
+   "nDCG@10": 0.17057419793231443,
+   "nDCG@10 95% CI": [
+    0.1573508584501751,
+    0.18377811698004576
+   ],
+   "Recall@10": 0.17981666666666665,
+   "Recall@100": 0.45030000000000003,
+   "MRR@10": 0.2969376984126984,
+   "ms/query (median)": 181.67534349913694,
+   "ms/query (p90)": 212.286506999817
+  },
+  {
+   "dataset": "scidocs",
+   "method": "Hybrid > MiniLM-L6 @100",
+   "nDCG@10": 0.16830961731302815,
+   "nDCG@10 95% CI": [
+    0.15520795998421832,
+    0.1814482356469876
+   ],
+   "Recall@10": 0.1766666666666667,
+   "Recall@100": 0.45030000000000003,
+   "MRR@10": 0.2947297619047619,
+   "ms/query (median)": 319.16520650020175,
+   "ms/query (p90)": 418.6873206992459
+  },
+  {
+   "dataset": "scidocs",
+   "method": "Hybrid > bge-reranker-base @10",
+   "nDCG@10": 0.18809953360007586,
+   "nDCG@10 95% CI": [
+    0.17470601754836965,
+    0.20163429424020304
+   ],
+   "Recall@10": 0.20141666666666666,
+   "Recall@100": 0.45030000000000003,
+   "MRR@10": 0.32116150793650794,
+   "ms/query (median)": 136.96736650013008,
+   "ms/query (p90)": 174.74713189953945
+  },
+  {
+   "dataset": "scidocs",
+   "method": "Hybrid > bge-reranker-base @20",
+   "nDCG@10": 0.1762665915586499,
+   "nDCG@10 95% CI": [
+    0.16286774085204309,
+    0.18951189717908057
+   ],
+   "Recall@10": 0.18860000000000002,
+   "Recall@100": 0.45030000000000003,
+   "MRR@10": 0.3030047619047619,
+   "ms/query (median)": 201.7411455005913,
+   "ms/query (p90)": 237.1915537996756
+  },
+  {
+   "dataset": "scidocs",
+   "method": "Hybrid > bge-reranker-base @50",
+   "nDCG@10": 0.16363838104427064,
+   "nDCG@10 95% CI": [
+    0.15098391821585397,
+    0.17649442164366808
+   ],
+   "Recall@10": 0.17435,
+   "Recall@100": 0.45030000000000003,
+   "MRR@10": 0.2847174603174603,
+   "ms/query (median)": 445.53794899911736,
+   "ms/query (p90)": 494.2419317990698
+  },
+  {
+   "dataset": "scidocs",
+   "method": "Hybrid > bge-reranker-base @100",
+   "nDCG@10": 0.15526343964275013,
+   "nDCG@10 95% CI": [
+    0.14291113934395877,
+    0.16800900093617985
+   ],
+   "Recall@10": 0.16491666666666668,
+   "Recall@100": 0.45030000000000003,
+   "MRR@10": 0.2722761904761905,
+   "ms/query (median)": 829.6276990004117,
+   "ms/query (p90)": 927.8088028994262
+  }
+ ],
+ "paired_ndcg10": [
+  {
+   "dataset": "scifact",
+   "A": "Dense",
+   "B": "BM25",
+   "mean A-B": 0.03295204573641253,
+   "95% CI": [
+    -0.000842399086821087,
+    0.0663168951180852
+   ],
+   "A better": 75,
+   "same": 174,
+   "B better": 51,
+   "CI excludes 0": false
+  },
+  {
+   "dataset": "scifact",
+   "A": "Hybrid",
+   "B": "Dense",
+   "mean A-B": 0.010542375840092159,
+   "95% CI": [
+    -0.012811332928706547,
+    0.0342970354602302
+   ],
+   "A better": 64,
+   "same": 187,
+   "B better": 49,
+   "CI excludes 0": false
+  },
+  {
+   "dataset": "scifact",
+   "A": "Hybrid",
+   "B": "BM25",
+   "mean A-B": 0.04349442157650469,
+   "95% CI": [
+    0.021402944082231094,
+    0.06499559639663166
+   ],
+   "A better": 77,
+   "same": 200,
+   "B better": 23,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scifact",
+   "A": "Hybrid > MiniLM-L6 @10",
+   "B": "Hybrid",
+   "mean A-B": -0.007058054848610823,
+   "95% CI": [
+    -0.0291768369359836,
+    0.015197327669767056
+   ],
+   "A better": 44,
+   "same": 199,
+   "B better": 57,
+   "CI excludes 0": false
+  },
+  {
+   "dataset": "scifact",
+   "A": "Hybrid > MiniLM-L6 @20",
+   "B": "Hybrid",
+   "mean A-B": -0.018624599241301262,
+   "95% CI": [
+    -0.04450429206129811,
+    0.007116484561903291
+   ],
+   "A better": 52,
+   "same": 184,
+   "B better": 64,
+   "CI excludes 0": false
+  },
+  {
+   "dataset": "scifact",
+   "A": "Hybrid > MiniLM-L6 @50",
+   "B": "Hybrid",
+   "mean A-B": -0.028342251080429037,
+   "95% CI": [
+    -0.05568719425426717,
+    -0.0009411801609431795
+   ],
+   "A better": 49,
+   "same": 180,
+   "B better": 71,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scifact",
+   "A": "Hybrid > MiniLM-L6 @100",
+   "B": "Hybrid",
+   "mean A-B": -0.037484652034881195,
+   "95% CI": [
+    -0.06633759396828846,
+    -0.008992332975428237
+   ],
+   "A better": 48,
+   "same": 179,
+   "B better": 73,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scifact",
+   "A": "Hybrid > bge-reranker-base @10",
+   "B": "Hybrid",
+   "mean A-B": 0.0113535134436729,
+   "95% CI": [
+    -0.0069246674414468025,
+    0.03022042526502108
+   ],
+   "A better": 48,
+   "same": 212,
+   "B better": 40,
+   "CI excludes 0": false
+  },
+  {
+   "dataset": "scifact",
+   "A": "Hybrid > bge-reranker-base @20",
+   "B": "Hybrid",
+   "mean A-B": 0.011303897598114215,
+   "95% CI": [
+    -0.01323277049894151,
+    0.03644975114353159
+   ],
+   "A better": 51,
+   "same": 199,
+   "B better": 50,
+   "CI excludes 0": false
+  },
+  {
+   "dataset": "scifact",
+   "A": "Hybrid > bge-reranker-base @50",
+   "B": "Hybrid",
+   "mean A-B": -0.0016241705409743693,
+   "95% CI": [
+    -0.027980555398641905,
+    0.024441920464685036
+   ],
+   "A better": 48,
+   "same": 194,
+   "B better": 58,
+   "CI excludes 0": false
+  },
+  {
+   "dataset": "scifact",
+   "A": "Hybrid > bge-reranker-base @100",
+   "B": "Hybrid",
+   "mean A-B": -0.009029708999042546,
+   "95% CI": [
+    -0.03593987370860325,
+    0.017882312187241015
+   ],
+   "A better": 48,
+   "same": 192,
+   "B better": 60,
+   "CI excludes 0": false
+  },
+  {
+   "dataset": "scifact",
+   "A": "Hybrid > MiniLM-L6 @100",
+   "B": "Dense",
+   "mean A-B": -0.02694227619478903,
+   "95% CI": [
+    -0.05517184650066945,
+    0.0016670441053593128
+   ],
+   "A better": 50,
+   "same": 184,
+   "B better": 66,
+   "CI excludes 0": false
+  },
+  {
+   "dataset": "scifact",
+   "A": "Hybrid > bge-reranker-base @100",
+   "B": "Dense",
+   "mean A-B": 0.001512666841049614,
+   "95% CI": [
+    -0.026844436730522912,
+    0.030464089476612354
+   ],
+   "A better": 57,
+   "same": 185,
+   "B better": 58,
+   "CI excludes 0": false
+  },
+  {
+   "dataset": "scifact",
+   "A": "Hybrid > bge-reranker-base @100",
+   "B": "Hybrid > MiniLM-L6 @100",
+   "mean A-B": 0.02845494303583864,
+   "95% CI": [
+    0.0009257735932116465,
+    0.056588976263417426
+   ],
+   "A better": 66,
+   "same": 187,
+   "B better": 47,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scidocs",
+   "A": "Dense",
+   "B": "BM25",
+   "mean A-B": 0.057329681049708696,
+   "95% CI": [
+    0.047012274202868805,
+    0.0678717129000454
+   ],
+   "A better": 436,
+   "same": 381,
+   "B better": 183,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scidocs",
+   "A": "Hybrid",
+   "B": "Dense",
+   "mean A-B": -0.013375205046074385,
+   "95% CI": [
+    -0.020846380022459185,
+    -0.005944735854962213
+   ],
+   "A better": 262,
+   "same": 424,
+   "B better": 314,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scidocs",
+   "A": "Hybrid",
+   "B": "BM25",
+   "mean A-B": 0.043954476003634314,
+   "95% CI": [
+    0.03771597380820441,
+    0.05021767383072836
+   ],
+   "A better": 437,
+   "same": 457,
+   "B better": 106,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scidocs",
+   "A": "Hybrid > MiniLM-L6 @10",
+   "B": "Hybrid",
+   "mean A-B": -0.005738569777791786,
+   "95% CI": [
+    -0.00999382392494721,
+    -0.001466881310768529
+   ],
+   "A better": 198,
+   "same": 522,
+   "B better": 280,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scidocs",
+   "A": "Hybrid > MiniLM-L6 @20",
+   "B": "Hybrid",
+   "mean A-B": -0.013509860350189683,
+   "95% CI": [
+    -0.01994693029122929,
+    -0.007219743970126057
+   ],
+   "A better": 223,
+   "same": 453,
+   "B better": 324,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scidocs",
+   "A": "Hybrid > MiniLM-L6 @50",
+   "B": "Hybrid",
+   "mean A-B": -0.02154111059615638,
+   "95% CI": [
+    -0.028771471069690538,
+    -0.014227095322754197
+   ],
+   "A better": 218,
+   "same": 432,
+   "B better": 350,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scidocs",
+   "A": "Hybrid > MiniLM-L6 @100",
+   "B": "Hybrid",
+   "mean A-B": -0.023805691215442664,
+   "95% CI": [
+    -0.0312070792132509,
+    -0.016414553126515134
+   ],
+   "A better": 215,
+   "same": 433,
+   "B better": 352,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scidocs",
+   "A": "Hybrid > bge-reranker-base @10",
+   "B": "Hybrid",
+   "mean A-B": -0.004015774928394966,
+   "95% CI": [
+    -0.008873112109290572,
+    0.0007465225976104455
+   ],
+   "A better": 220,
+   "same": 501,
+   "B better": 279,
+   "CI excludes 0": false
+  },
+  {
+   "dataset": "scidocs",
+   "A": "Hybrid > bge-reranker-base @20",
+   "B": "Hybrid",
+   "mean A-B": -0.015848716969820917,
+   "95% CI": [
+    -0.022906498179346844,
+    -0.008774367674754337
+   ],
+   "A better": 222,
+   "same": 433,
+   "B better": 345,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scidocs",
+   "A": "Hybrid > bge-reranker-base @50",
+   "B": "Hybrid",
+   "mean A-B": -0.028476927484200203,
+   "95% CI": [
+    -0.036907080297542624,
+    -0.020083645299448036
+   ],
+   "A better": 213,
+   "same": 409,
+   "B better": 378,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scidocs",
+   "A": "Hybrid > bge-reranker-base @100",
+   "B": "Hybrid",
+   "mean A-B": -0.036851868885720646,
+   "95% CI": [
+    -0.045612917700357615,
+    -0.028084006798851695
+   ],
+   "A better": 198,
+   "same": 406,
+   "B better": 396,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scidocs",
+   "A": "Hybrid > MiniLM-L6 @100",
+   "B": "Dense",
+   "mean A-B": -0.03718089626151705,
+   "95% CI": [
+    -0.046679771715832596,
+    -0.02755112423624233
+   ],
+   "A better": 218,
+   "same": 398,
+   "B better": 384,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scidocs",
+   "A": "Hybrid > bge-reranker-base @100",
+   "B": "Dense",
+   "mean A-B": -0.050227073931795034,
+   "95% CI": [
+    -0.060388249619223296,
+    -0.040120304187827575
+   ],
+   "A better": 196,
+   "same": 382,
+   "B better": 422,
+   "CI excludes 0": true
+  },
+  {
+   "dataset": "scidocs",
+   "A": "Hybrid > bge-reranker-base @100",
+   "B": "Hybrid > MiniLM-L6 @100",
+   "mean A-B": -0.013046177670277985,
+   "95% CI": [
+    -0.020220800067205044,
+    -0.005887548250265038
+   ],
+   "A better": 222,
+   "same": 471,
+   "B better": 307,
+   "CI excludes 0": true
+  }
+ ],
+ "latency_per_stage": {
+  "scifact": {
+   "bm25": {
+    "median_ms": 12.55,
+    "p90_ms": 19.68
+   },
+   "embed_query": {
+    "median_ms": 8.2,
+    "p90_ms": 8.77
+   },
+   "dense_search": {
+    "median_ms": 0.22,
+    "p90_ms": 0.24
+   },
+   "fuse": {
+    "median_ms": 0.97,
+    "p90_ms": 1.06
+   },
+   "rerank MiniLM-L6 @10": {
+    "median_ms": 28.83,
+    "p90_ms": 41.85
+   },
+   "rerank MiniLM-L6 @10 tokenise": {
+    "median_ms": 16.84,
+    "p90_ms": 30.19
+   },
+   "rerank MiniLM-L6 @10 model": {
+    "median_ms": 11.15,
+    "p90_ms": 11.82
+   },
+   "rerank MiniLM-L6 @20": {
+    "median_ms": 72.72,
+    "p90_ms": 95.58
+   },
+   "rerank MiniLM-L6 @20 tokenise": {
+    "median_ms": 47.76,
+    "p90_ms": 66.24
+   },
+   "rerank MiniLM-L6 @20 model": {
+    "median_ms": 24.65,
+    "p90_ms": 28.35
+   },
+   "rerank MiniLM-L6 @50": {
+    "median_ms": 123.54,
+    "p90_ms": 136.6
+   },
+   "rerank MiniLM-L6 @50 tokenise": {
+    "median_ms": 68.85,
+    "p90_ms": 80.29
+   },
+   "rerank MiniLM-L6 @50 model": {
+    "median_ms": 53.88,
+    "p90_ms": 56.49
+   },
+   "rerank MiniLM-L6 @100": {
+    "median_ms": 266.98,
+    "p90_ms": 388.61
+   },
+   "rerank MiniLM-L6 @100 tokenise": {
+    "median_ms": 139.99,
+    "p90_ms": 256.56
+   },
+   "rerank MiniLM-L6 @100 model": {
+    "median_ms": 127.05,
+    "p90_ms": 131.13
+   },
+   "rerank bge-reranker-base @10": {
+    "median_ms": 71.73,
+    "p90_ms": 73.55
+   },
+   "rerank bge-reranker-base @10 tokenise": {
+    "median_ms": 16.95,
+    "p90_ms": 18.8
+   },
+   "rerank bge-reranker-base @10 model": {
+    "median_ms": 54.15,
+    "p90_ms": 56.45
+   },
+   "rerank bge-reranker-base @20": {
+    "median_ms": 147.59,
+    "p90_ms": 172.3
+   },
+   "rerank bge-reranker-base @20 tokenise": {
+    "median_ms": 33.26,
+    "p90_ms": 57.58
+   },
+   "rerank bge-reranker-base @20 model": {
+    "median_ms": 112.52,
+    "p90_ms": 114.26
+   },
+   "rerank bge-reranker-base @50": {
+    "median_ms": 385.58,
+    "p90_ms": 424.48
+   },
+   "rerank bge-reranker-base @50 tokenise": {
+    "median_ms": 75.03,
+    "p90_ms": 116.45
+   },
+   "rerank bge-reranker-base @50 model": {
+    "median_ms": 307.53,
+    "p90_ms": 311.89
+   },
+   "rerank bge-reranker-base @100": {
+    "median_ms": 795.26,
+    "p90_ms": 924.01
+   },
+   "rerank bge-reranker-base @100 tokenise": {
+    "median_ms": 144.14,
+    "p90_ms": 267.33
+   },
+   "rerank bge-reranker-base @100 model": {
+    "median_ms": 649.57,
+    "p90_ms": 658.43
+   }
+  },
+  "scidocs": {
+   "bm25": {
+    "median_ms": 52.38,
+    "p90_ms": 89.03
+   },
+   "embed_query": {
+    "median_ms": 8.2,
+    "p90_ms": 8.61
+   },
+   "dense_search": {
+    "median_ms": 0.28,
+    "p90_ms": 0.32
+   },
+   "fuse": {
+    "median_ms": 0.92,
+    "p90_ms": 1.07
+   },
+   "rerank MiniLM-L6 @10": {
+    "median_ms": 28.31,
+    "p90_ms": 39.95
+   },
+   "rerank MiniLM-L6 @10 tokenise": {
+    "median_ms": 18.38,
+    "p90_ms": 27.85
+   },
+   "rerank MiniLM-L6 @10 model": {
+    "median_ms": 10.78,
+    "p90_ms": 12.19
+   },
+   "rerank MiniLM-L6 @20": {
+    "median_ms": 57.43,
+    "p90_ms": 86.36
+   },
+   "rerank MiniLM-L6 @20 tokenise": {
+    "median_ms": 40.33,
+    "p90_ms": 58.06
+   },
+   "rerank MiniLM-L6 @20 model": {
+    "median_ms": 22.05,
+    "p90_ms": 28.32
+   },
+   "rerank MiniLM-L6 @50": {
+    "median_ms": 117.36,
+    "p90_ms": 127.31
+   },
+   "rerank MiniLM-L6 @50 tokenise": {
+    "median_ms": 60.83,
+    "p90_ms": 70.1
+   },
+   "rerank MiniLM-L6 @50 model": {
+    "median_ms": 54.77,
+    "p90_ms": 58.77
+   },
+   "rerank MiniLM-L6 @100": {
+    "median_ms": 248.57,
+    "p90_ms": 344.32
+   },
+   "rerank MiniLM-L6 @100 tokenise": {
+    "median_ms": 122.06,
+    "p90_ms": 213.78
+   },
+   "rerank MiniLM-L6 @100 model": {
+    "median_ms": 125.62,
+    "p90_ms": 129.57
+   },
+   "rerank bge-reranker-base @10": {
+    "median_ms": 72.42,
+    "p90_ms": 83.52
+   },
+   "rerank bge-reranker-base @10 tokenise": {
+    "median_ms": 26.29,
+    "p90_ms": 36.37
+   },
+   "rerank bge-reranker-base @10 model": {
+    "median_ms": 47.14,
+    "p90_ms": 52.23
+   },
+   "rerank bge-reranker-base @20": {
+    "median_ms": 139.3,
+    "p90_ms": 144.2
+   },
+   "rerank bge-reranker-base @20 tokenise": {
+    "median_ms": 26.37,
+    "p90_ms": 35.08
+   },
+   "rerank bge-reranker-base @20 model": {
+    "median_ms": 109.74,
+    "p90_ms": 112.81
+   },
+   "rerank bge-reranker-base @50": {
+    "median_ms": 365.25,
+    "p90_ms": 419.44
+   },
+   "rerank bge-reranker-base @50 tokenise": {
+    "median_ms": 66.96,
+    "p90_ms": 121.94
+   },
+   "rerank bge-reranker-base @50 model": {
+    "median_ms": 295.52,
+    "p90_ms": 299.5
+   },
+   "rerank bge-reranker-base @100": {
+    "median_ms": 760.85,
+    "p90_ms": 867.26
+   },
+   "rerank bge-reranker-base @100 tokenise": {
+    "median_ms": 131.27,
+    "p90_ms": 238.95
+   },
+   "rerank bge-reranker-base @100 model": {
+    "median_ms": 625.52,
+    "p90_ms": 634.42
+   }
+  }
+ },
+ "peak_gpu_mem_GB": {
+  "dense (bge-small, corpus embedding)": 0.685,
+  "MiniLM-L6 (bulk, batch 64)": 0.35,
+  "MiniLM-L6 (one query, k=10, scifact)": 0.101,
+  "MiniLM-L6 (one query, k=20, scifact)": 0.147,
+  "MiniLM-L6 (one query, k=50, scifact)": 0.285,
+  "MiniLM-L6 (one query, k=100, scifact)": 0.515,
+  "MiniLM-L6 (one query, k=10, scidocs)": 0.101,
+  "MiniLM-L6 (one query, k=20, scidocs)": 0.147,
+  "MiniLM-L6 (one query, k=50, scidocs)": 0.285,
+  "MiniLM-L6 (one query, k=100, scidocs)": 0.515,
+  "bge-reranker-base (bulk, batch 64)": 1.143,
+  "bge-reranker-base (one query, k=10, scifact)": 0.662,
+  "bge-reranker-base (one query, k=20, scifact)": 0.751,
+  "bge-reranker-base (one query, k=50, scifact)": 1.018,
+  "bge-reranker-base (one query, k=100, scifact)": 1.464,
+  "bge-reranker-base (one query, k=10, scidocs)": 0.662,
+  "bge-reranker-base (one query, k=20, scidocs)": 0.751,
+  "bge-reranker-base (one query, k=50, scidocs)": 1.018,
+  "bge-reranker-base (one query, k=100, scidocs)": 1.464
+ },
+ "examples": [
+  {
+   "dataset": "scifact",
+   "kind": "moved up",
+   "query": "The binding orientation of the ML-SA1 activator at hTRPML2 is different from the binding orientation of the ML-SA1 activator at hTRPML1.",
+   "ndcg_before": 0.0,
+   "ndcg_after": 1.0,
+   "relevant": [
+    {
+     "title": "Human TRPML1 channel structures in open and closed conformations",
+     "rank_before": 18,
+     "rank_after": 1
+    }
+   ]
+  },
+  {
+   "dataset": "scifact",
+   "kind": "moved down",
+   "query": "Tirasemtiv has no effect on fast-twitch muscle.",
+   "ndcg_before": 1.0,
+   "ndcg_after": 0.0,
+   "relevant": [
+    {
+     "title": "Activation of fast skeletal muscle troponin as a potential therapeutic approach for treating neuromuscular diseases",
+     "rank_before": 1,
+     "rank_after": 15
+    }
+   ]
+  },
+  {
+   "dataset": "scidocs",
+   "kind": "moved up",
+   "query": "Real-Time Inter-Frame Histogram Builder for SPAD Image Sensors",
+   "ndcg_before": 0.10699313236726378,
+   "ndcg_after": 0.8687949224876582,
+   "relevant": [
+    {
+     "title": "Photon counting and direct ToF camera prototype based on CMOS SPADs",
+     "rank_before": 8,
+     "rank_after": 2
+    },
+    {
+     "title": "100 000 Frames/s 64 × 32 Single-Photon Detector Array for 2-D Imaging and 3-D Ranging",
+     "rank_before": 12,
+     "rank_after": 1
+    },
+    {
+     "title": "CMOS SPADs: Design Issues and Research Challenges for Detectors, Circuits, and Arrays",
+     "rank_before": 24,
+     "rank_after": 3
+    }
+   ]
+  },
+  {
+   "dataset": "scidocs",
+   "kind": "moved down",
+   "query": "Two-Phase Malicious Web Page Detection Scheme Using Misuse and Anomaly Detection",
+   "ndcg_before": 0.8122682216087221,
+   "ndcg_after": 0.24410763567406352,
+   "relevant": [
+    {
+     "title": "Effective analysis, characterization, and detection of malicious web pages",
+     "rank_before": 1,
+     "rank_after": 4
+    },
+    {
+     "title": "Anomaly Based Web Phishing Page Detection",
+     "rank_before": 2,
+     "rank_after": 10
+    },
+    {
+     "title": "Detection and analysis of drive-by-download attacks and malicious JavaScript code",
+     "rank_before": 4,
+     "rank_after": 51
+    }
+   ]
+  }
+ ],
+ "stage_sec": {
+  "setup": 28,
+  "data": 12,
+  "bm25": 69,
+  "dense": 94,
+  "hybrid": 1,
+  "rerank": 1255,
+  "evaluate": 2,
+  "total": 1465
+ }
+}
