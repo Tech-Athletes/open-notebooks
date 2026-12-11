@@ -127,7 +127,7 @@ T4 1枚に収まる大きさです（無料プランで割り当てられる GPU
 
 **限界**: 小さな条件1つ（CIFAR-10、まっさらな状態から学習する小さな CNN、ラベル 1,000〜6,000枚、1回 1,000枚）。学習の長さで結論が変わり、長い学習での確認は最後の画像の組だけ。種は3つ。上位 k 枚をまとめて取り、多様性の項は無し。ラベルは間違えない作業者を想定した模擬。プールは 50,000枚でなく 20,000枚。保存した実行は、その時に T4 を割り当てられなかったため、有料プランの Colab の NVIDIA L4 で測りました。ノートブック全体の T4 の時間は、有料プランの T4 で途中まで動かした結果からの見積もりです。無料プランで最後まで切断されずに回るかは確かめていません。
 
-**データのライセンス**: CIFAR-10（[`uoft-cs/cifar10`](https://huggingface.co/datasets/uoft-cs/cifar10)）。2026-11-28 に確認: データセットカードのライセンスは「unknown」（「More Information Needed」）。[配布元のページ](https://www.cs.toronto.edu/~kriz/cifar.html) にはライセンスの記載が無く、技術報告 *Learning Multiple Layers of Features from Tiny Images*（A. Krizhevsky, 2009）の引用を求めています。このリポジトリに画像は含めず、実行時にダウンロードします。事前学習済みのモデルは使っていません。
+**データのライセンス**: CIFAR-10（[`uoft-cs/cifar10`](https://huggingface.co/datasets/uoft-cs/cifar10)）。2026-11-28 に確認: データセットカードのライセンスは「unknown」（「More Information Needed」）。[配布元のページ](https://www.cs.toronto.edu/~kriz/cifar.html) にはライセンスの記載が無く、技術報告 *Learning Multiple Layers of Features from Tiny Images*（A. Krizhevsky, 2009）の引用を求めています。このリポジトリの今の版に CIFAR-10 の画像は含めていません。データは実行時にダウンロードします。画像そのものが写る2つの図（各クラスの見本と、各戦略が最初に選んだ画像の一覧）は、保存してあるノートブックの出力と `results/` から外してあります。ノートブックを実行すると描かれます。2026-12-11 より前のコミットには、この2つの図が残っています。事前学習済みのモデルは使っていません。
 
 ---
 
@@ -218,3 +218,9 @@ ARC-Challenge では、1.5B のどの形式も fp16 との差は 1.3 ポイン�
 - コード（ノートブック）: [MIT License](LICENSE)
 - モデル: [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct)・[Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) は Apache License 2.0（2026-11-28 に Hugging Face のモデルページと `LICENSE` ファイルで確認）。モデルの重みはこのリポジトリに含みません。実行時に Hugging Face から取得します。
 - データ: メールと正解はノートブックのコードが作る架空のものです。`data/` の教師の答えは Qwen2.5-7B-Instruct の出力です。
+- モデルとデータ: 各ノートブックの節と、ノートブックの中に書いてあります。
+- 保存してある出力に写っている、ほかの人のデータの文（2026-12-11 に各配布元で確認）:
+  - [`rag_retrieval_reranker_ja.ipynb`](rag_retrieval_reranker_ja.ipynb)（英語版も）と `results/rag_retrieval_reranker/metrics.json`（`ja/` も）には、SciFact と SciDocs（Allen Institute for AI）の質問文・論文タイトル・要旨の書き出しの例が少数入っています。SciFact の主張は CC BY 4.0、SciFact の要旨（S2ORC の一部）は ODC-By 1.0（[`LICENSE.md`](https://github.com/allenai/scifact/blob/master/LICENSE.md)）。SciDocs は CC BY 4.0（[`LICENSE`](https://github.com/allenai/scidocs/blob/master/LICENSE)）。取得には BEIR のコピー（[BeIR/scifact](https://huggingface.co/datasets/BeIR/scifact)・[BeIR/scidocs](https://huggingface.co/datasets/BeIR/scidocs)）を使い、そのカードの表示は CC BY-SA 4.0 です。これらの抜粋は MIT ではなく、元のライセンスのままです。再利用するときは出どころを示してください。
+  - [`quantization_cost_t4_ja.ipynb`](quantization_cost_t4_ja.ipynb)（英語版も）には、GSM8K（OpenAI、[MIT](https://github.com/openai/grade-school-math/blob/master/LICENSE)）の問題文が数問、モデルの答えと並んで入っています。`results/quantization_cost_t4/predictions/` にあるのは、GSM8K はモデルの答えと正解の数、ARC-Challenge（CC BY-SA 4.0）は問題の番号と選択肢の記号だけで、ARC の問題文は入っていません。
+  - CIFAR-10: 画像は入っていません（上の能動学習の節を参照）。配布元にライセンスの記載が無いデータです。使うときは技術報告 *Learning Multiple Layers of Features from Tiny Images*（A. Krizhevsky, 2009）を引用してください。
+- グラフの日本語の文字は Noto Sans CJK（SIL Open Font License 1.1）で描いています。フォントのファイルは入っていません。
