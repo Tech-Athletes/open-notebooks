@@ -43,7 +43,7 @@ Extract 6 fields (purpose, company, date, time, number of people, amount in yen)
 | Student 0.5B, trained on correct answers (reference) | 100.0% | 98.1-100.0% | 100.0% | 1.59s | 0.09s | 1.48GB |
 
 - Fixing the prompt improved the teacher's answers (59.5% → 78.5% all-correct on the 400 training e-mails), and the student trained on them improved too (60.0% → 83.0%).
-- The student copies the teacher's mistakes: on e-mails with a January-March date and no year, the student trained on original-prompt answers got all 6 fields right in 0.0%.
+- Training on the original-prompt answers did not fix the January-March dates written without a year: all 6 fields were right in 0.0% both for the student before training and for the student trained on those answers, and in 75.9% after training on the fixed-prompt answers. This result cannot show whether the student newly learned the teacher's mistakes.
 - Batched, the 0.5B model is about 7-10x faster per e-mail than the 7B and uses about 1/6 of the GPU memory.
 - These are results on synthetic e-mail built the same way as the training data. Real business e-mail will score lower (see "Limitations" in the notebook).
 
